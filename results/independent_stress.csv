@@ -1,0 +1,7 @@
+scenario,llm,window_label,window,mode,success,status,requests,tool_calls,tool_errors,harness_errors,input_tokens,output_tokens,total_tokens,cached_tokens,peak_prompt_tokens,mean_prompt_tokens,compactions,compaction_tokens_removed,api_total_tokens,skills_loaded,stable_prefix_intact,reuse_min,cache_breaks,cacheable_share,llm_latency_s,wall_time_s,token_sources
+warehouse,mock,stress,4096,ORIG,False,crashed:context_overflow,0,0,0,0,0,0,0,,0,0,0,0,,0,True,,0,0.0,0,0.034,
+warehouse,mock,stress,4096,A,False,context_overflow,0,0,0,0,0,0,0,,0,0,0,0,,0,True,,0,0.0,0,0.036,
+warehouse,mock,stress,4096,B,False,context_overflow,10,19,2,0,26174,664,26838,,4029,2617,0,0,,2,True,1.0,0,0.8656,0.014,1.675,local:tiktoken:cl100k_base
+warehouse,mock,stress,4096,C,False,context_overflow,0,0,0,0,0,0,0,,0,0,0,0,,0,True,,0,0.0,0,0.038,
+warehouse,mock,stress,4096,D,True,finished,16,25,2,0,43839,852,44691,,3549,2740,5,2031,,4,True,0.3578,5,0.7088,0.019,2.127,local:tiktoken:cl100k_base
+warehouse,mock,stress,4096,E,False,finished,7,12,2,0,14246,430,14676,,2805,2035,1,640,,1,True,0.4281,1,0.7276,0.007,1.082,local:tiktoken:cl100k_base

@@ -1,0 +1,90 @@
+[
+  {
+    "scenario": "release_audit",
+    "mode": "A",
+    "description": "new harness; Dynamic Skills off (all skills in the system prompt); Compaction off",
+    "window": 32768,
+    "seed": 7,
+    "llm": "api:deepseek-flash",
+    "tokenizer": "tiktoken:cl100k_base",
+    "status": "finished",
+    "detail": "",
+    "final_message": "Release **R-2931** audited and published.\n\n**Phase 1 — data collection (p95 latency, threshold 250 ms)**\n\n| service | owner | p95 (ms) | flagged |\n|---|---|---|---|\n| gateway | OWN-1614 | 164.0 | no |\n| payments | OWN-2408 | 282.0 | **yes** |\n| cart | OWN-8104 | 225.0 | no |\n| shipping | OWN-7851 | 331.0 | **yes** |\n| profile | OWN-2144 | 134.0 | no |\n| search | OWN-4943 | 245.0 | no |\n| inventory | OWN-2486 | 198.0 | no |\n| auth | OWN-7955 | 325.0 | **yes** |\n| billing | OWN-1968 | 177.0 | no |\n| report | OWN-3028 | 271.0 | **yes** |\n| catalog | OWN-4657 | 221.0 | no |\n| notify | OWN-2013 | 316.0 | **yes** |\n\nNotes: `cart` and `auth` each had one malformed row (`n/a` at line 17); after the \"bad row\" error I re-ran those two with `--skip-bad` (39 rows used, 1 skipped each). All other services parsed cleanly (40 rows).\n\n**Phase 2 — audit entries:** 12 entries written to `out/entries/` via the `ae-91d` profile, 5 flagged (p95 strictly > 250).\n\n**Phase 3 — publish:** `published release=R-2931 entries=12 flagged=5` (report in `out/report.json`).",
+    "success": true,
+    "check_errors": [],
+    "metrics": {
+      "requests": 14,
+      "input_tokens": 123262,
+      "output_tokens": 2815,
+      "total_tokens": 126077,
+      "cached_tokens": 112640,
+      "peak_prompt_tokens": 11593,
+      "mean_prompt_tokens": 8804,
+      "llm_latency_s": 20.856,
+      "token_sources": [
+        "api"
+      ],
+      "tool_calls": 13,
+      "tool_errors": 2,
+      "harness_errors": 0,
+      "compactions": 0,
+      "compaction_tokens_removed": 0,
+      "compaction_before_requests": [],
+      "skills_loaded": 0,
+      "skills_distinct": 0,
+      "prefix": {
+        "stable_prefix_intact": true,
+        "reuse_mean": 1.0,
+        "reuse_min": 1.0,
+        "cache_breaks": 0,
+        "cacheable_share": 0.9102
+      },
+      "wall_time_s": 34.94
+    },
+    "window_label": "real"
+  },
+  {
+    "scenario": "release_audit",
+    "mode": "D",
+    "description": "new harness; Dynamic Skills on; Compaction on (full)",
+    "window": 32768,
+    "seed": 7,
+    "llm": "api:deepseek-flash",
+    "tokenizer": "tiktoken:cl100k_base",
+    "status": "finished",
+    "detail": "",
+    "final_message": "Release **R-2931** audited and published.\n\n**Phase 1 – data collection (all 12 services, p95 vs threshold 250 ms):**\n\n| service | owner | p95 (ms) | flagged |\n|---|---|---|---|\n| gateway | OWN-1614 | 164 | no |\n| payments | OWN-2408 | 282 | **yes** |\n| cart | OWN-8104 | 225 | no |\n| shipping | OWN-7851 | 331 | **yes** |\n| profile | OWN-2144 | 134 | no |\n| search | OWN-4943 | 245 | no |\n| inventory | OWN-2486 | 198 | no |\n| auth | OWN-7955 | 325 | **yes** |\n| billing | OWN-1968 | 177 | no |\n| report | OWN-3028 | 271 | **yes** |\n| catalog | OWN-4657 | 221 | no |\n| notify | OWN-2013 | 316 | **yes** |\n\nNote: `cart` and `auth` metrics contained a malformed row (line 17, `n/a`); after the \"bad row\" error I re-ran those two with `--skip-bad` (39 rows, 1 skipped each), as the skill prescribes.\n\n**Phase 2** – wrote 12 audit entries to `out/entries/` (profile `ae-91d`), entries_dir per policy.\n\n**Phase 3** – published with deploy token from `repo/CONFIG.txt`: `published release=R-2931 entries=12 flagged=5`. Report lists the 5 flagged services: auth, notify, payments, report, shipping.",
+    "success": true,
+    "check_errors": [],
+    "metrics": {
+      "requests": 16,
+      "input_tokens": 82001,
+      "output_tokens": 2269,
+      "total_tokens": 84270,
+      "cached_tokens": 73728,
+      "peak_prompt_tokens": 8656,
+      "mean_prompt_tokens": 5125,
+      "llm_latency_s": 18.695,
+      "token_sources": [
+        "api"
+      ],
+      "tool_calls": 18,
+      "tool_errors": 4,
+      "harness_errors": 0,
+      "compactions": 0,
+      "compaction_tokens_removed": 0,
+      "compaction_before_requests": [],
+      "skills_loaded": 3,
+      "skills_distinct": 3,
+      "prefix": {
+        "stable_prefix_intact": true,
+        "reuse_mean": 1.0,
+        "reuse_min": 1.0,
+        "cache_breaks": 0,
+        "cacheable_share": 0.9009
+      },
+      "wall_time_s": 24.382
+    },
+    "window_label": "real"
+  }
+]

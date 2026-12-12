@@ -1,0 +1,2 @@
+# Keep line endings identical on every OS (the baseline file is verified by hash after newline normalisation).
+* text=auto eol=lf

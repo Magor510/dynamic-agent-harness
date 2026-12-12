@@ -1,0 +1,23 @@
+# Protocol of the clean-clone verification (git init -> git clone -> venv -> pip install -r requirements.txt -> pytest -> run_bench).
+# The LLM_* variables and the .env file were absent; a dummy .env placed in the source tree was ignored by git.
+--- tracked files count:
+132
+--- .env tracked? (empty = ignored)
+--- .env.example tracked?
+.env.example
+--- check-ignore:
+.gitignore:2:.env	.env
+--- largest tracked files:
+.env.example
+.env absent in clone (ok)
+pytest             9.2.0
+requests           2.34.2
+tiktoken           0.14.0
+pytest exit=0
+================= 320 passed, 1 skipped in 218.41s (0:03:38) ==================
+bench exit=0
+Real benchmark NOT run: missing environment variables: LLM_BASE_URL, LLM_API_KEY, LLM_MODEL.
+Set LLM_BASE_URL, LLM_API_KEY and LLM_MODEL (see README, section 'Реальный API'), then repeat the command.
+real-without-config exit=2
+reports exit=0
+CLEAN_CLONE_DONE
