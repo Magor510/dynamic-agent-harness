@@ -31,7 +31,8 @@
 Нужен Python 3 (проверено на 3.13.2, Windows 11 + Git Bash; другие версии и ОС не проверялись) и `git`.
 
 ```bash
-git clone <URL-репозитория> ml-test-task && cd ml-test-task
+git clone https://github.com/Magor510/dynamic-agent-harness.git ml-test-task
+cd ml-test-task
 python -m venv .venv
 source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt      # requests, tiktoken, pytest
